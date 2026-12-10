@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Clouds Fragment Shader
-// Renders cloud layer with atmospheric shading
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

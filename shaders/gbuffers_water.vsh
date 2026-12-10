@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Water Vertex Shader
-// Renders water with wave displacement
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

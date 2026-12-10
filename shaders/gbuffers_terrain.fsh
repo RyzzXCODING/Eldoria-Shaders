@@ -1,6 +1,7 @@
 // Eldoria Shaders - GBuffer Terrain Fragment Shader
 // Outputs albedo, normal, material data to G-buffers
 
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

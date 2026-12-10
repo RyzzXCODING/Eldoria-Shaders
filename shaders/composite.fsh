@@ -1,6 +1,7 @@
 // Eldoria Shaders - Composite Fragment Shader
 // Water rendering, underwater effects
 
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"
@@ -29,8 +30,9 @@ void main() {
     bool underwater = isEyeInWater > 0;
     float sunHeight = getSunHeight();
     
-    // Water rendering (for water pixels)
-    if (entityID > 0.5 && entityID < 0.51) { // Water entity ID range (approximate)
+    // Water rendering - use renderStage to detect water geometry
+    // renderStage == RENDER_STAGE_WATER (2) for water
+    if (renderStage == RENDER_STAGE_WATER) {
         vec3 viewDir = normalize(reconstructWorldPos(texcoord, TEXTURE2D(depthtex0, texcoord).r) - cameraPosition);
         vec3 worldPos = reconstructWorldPos(texcoord, TEXTURE2D(depthtex0, texcoord).r);
         

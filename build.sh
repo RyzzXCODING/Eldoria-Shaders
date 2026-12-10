@@ -6,7 +6,7 @@ set -e
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RELEASE_DIR="$PROJECT_ROOT/release"
-VERSION="1.0.0"
+VERSION="1.0.1"
 MC_VERSIONS=("1.21.11" "26.3")
 
 echo "========================================"
@@ -57,6 +57,13 @@ SHADER_FILES=(
     "shaders/composite1.fsh"
     "shaders/final.vsh"
     "shaders/final.fsh"
+    "common/lighting.glsl"
+    "common/shadows.glsl"
+    "common/fog.glsl"
+    "common/water.glsl"
+    "common/atmosphere.glsl"
+    "common/colorgrading.glsl"
+    "common/utilities.glsl"
 )
 
 # Verify all files exist
@@ -78,7 +85,7 @@ for MC_VER in "${MC_VERSIONS[@]}"; do
     PACK_DIR="$RELEASE_DIR/$PACK_NAME"
     ZIP_PATH="$RELEASE_DIR/$PACK_NAME.zip"
     
-    # Create pack directory structure
+    # Create pack directory structure (contents go directly in pack dir, no extra nesting)
     mkdir -p "$PACK_DIR"
     
     # Copy all shader files
@@ -90,12 +97,12 @@ for MC_VER in "${MC_VERSIONS[@]}"; do
     # Update shaders.properties with correct MC version
     sed -i "s/pack.minecraftVersion = .*/pack.minecraftVersion = $MC_VER/" "$PACK_DIR/shaders/shaders.properties"
     
-    # Create ZIP
-    cd "$RELEASE_DIR"
-    zip -r "$PACK_NAME.zip" "$PACK_NAME/" -x "*.DS_Store" "*/.git/*"
+    # Create ZIP with correct structure (shaders/ at root of ZIP)
+    cd "$PACK_DIR"
+    zip -r "$ZIP_PATH" . -x "*.DS_Store" "*/.git/*"
     
     # Verify ZIP integrity
-    if unzip -t "$PACK_NAME.zip" > /dev/null; then
+    if unzip -t "$ZIP_PATH" > /dev/null; then
         echo "✓ ZIP integrity verified: $PACK_NAME.zip"
     else
         echo "✗ ZIP integrity check FAILED: $PACK_NAME.zip"
@@ -103,10 +110,11 @@ for MC_VER in "${MC_VERSIONS[@]}"; do
     fi
     
     # Generate checksums
-    sha256sum "$PACK_NAME.zip" > "$PACK_NAME.zip.sha256"
+    sha256sum "$ZIP_PATH" > "$ZIP_PATH.sha256"
     echo "✓ Checksum generated: $PACK_NAME.zip.sha256"
     
     # Clean up pack directory
+    cd "$RELEASE_DIR"
     rm -rf "$PACK_NAME"
     
     echo "✓ Built: $ZIP_PATH"

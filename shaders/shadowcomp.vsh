@@ -1,6 +1,4 @@
-// Eldoria Shaders - Shadow Composite Vertex Shader
-// Fullscreen quad for shadow processing
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Sky Textured Fragment Shader
-// Renders sun and moon disks
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

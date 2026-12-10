@@ -1,6 +1,4 @@
-// Eldoria Shaders - Final Fragment Shader
-// Tone mapping, color grading, bloom, vignette, gamma correction
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

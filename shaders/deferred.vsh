@@ -1,6 +1,4 @@
-// Eldoria Shaders - Deferred Lighting Vertex Shader
-// Fullscreen quad for deferred lighting
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

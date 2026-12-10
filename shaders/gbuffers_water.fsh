@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Water Fragment Shader
-// Outputs water data to G-buffers
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

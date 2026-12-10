@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Weather Vertex Shader
-// Renders rain/snow particles
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

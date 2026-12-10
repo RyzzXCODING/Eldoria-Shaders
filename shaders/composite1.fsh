@@ -1,6 +1,4 @@
-// Eldoria Shaders - Composite1 Fragment Shader
-// Atmospheric effects, volumetric fog, distance fog
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

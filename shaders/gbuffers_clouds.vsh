@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Clouds Vertex Shader
-// Renders cloud layer
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

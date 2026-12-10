@@ -1,6 +1,4 @@
-// Eldoria Shaders - Deferred Lighting Fragment Shader
-// Main lighting pass: applies sun/moon lighting, shadows, ambient
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

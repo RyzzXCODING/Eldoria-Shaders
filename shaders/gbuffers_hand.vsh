@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Hand Vertex Shader
-// Renders held items in first person
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Sky Basic Vertex Shader
-// Renders sky dome
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

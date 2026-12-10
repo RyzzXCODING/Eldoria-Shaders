@@ -5,6 +5,33 @@ All notable changes to Eldoria Shaders will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-10
+
+### Fixed
+- **CRITICAL**: Fixed GLSL `#version` directive placement - moved from included file to each shader file preamble
+- **CRITICAL**: Added missing `common/` directory files to build script (lighting.glsl, shadows.glsl, fog.glsl, water.glsl, atmosphere.glsl, colorgrading.glsl, utilities.glsl)
+- **CRITICAL**: Removed excessive `iris.features.required` (CUSTOM_IMAGES, COMPUTE_SHADERS, SSBO) that prevented loading on standard Iris configurations
+- **CRITICAL**: Fixed water entity detection in composite.fsh - now uses `renderStage == RENDER_STAGE_WATER` instead of hardcoded entity ID range
+- **CRITICAL**: Added `viewWidth`/`viewHeight` uniforms (via `viewSize`) for film grain in colorgrading.glsl
+- **CRITICAL**: Fixed ZIP packaging structure - shaders/ and common/ now at root of ZIP archive
+
+### Changed
+- Refactored compatibility layer to use `PLATFORM_DESKTOP`/`PLATFORM_MOBILE` defines instead of `#version` in included file
+- Added runtime quality preset detection via `qualityPreset` uniform with helper functions (`getQualityPreset()`, `isLowQuality()`, etc.)
+- Added MobileGlues-specific adjustments in settings.glsl (cascade limit, SSR/volumetric fog disable)
+- Updated profile files to use correct enum values (LOW, BALANCED, HIGH) for qualityPreset
+- Updated build script to include common/ directory and create proper ZIP structure
+
+### Added
+- Runtime quality scaling functions in settings.glsl for dynamic quality adjustment
+- MobileGlues compatibility improvements (cascade limit, feature fallbacks)
+- Comprehensive audit report (AUDIT_REPORT.md)
+
+### Technical
+- All shader files now have `#version 330 compatibility` as first line
+- Compatibility layer detects `GL_ES` for MobileGlues automatically
+- Removed duplicate precision qualifier definitions between compatibility.glsl and settings.glsl
+
 ## [1.0.0] - 2026-12-09
 
 ### Added

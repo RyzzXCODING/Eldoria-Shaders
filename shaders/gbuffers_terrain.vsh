@@ -1,6 +1,7 @@
 // Eldoria Shaders - GBuffer Terrain Vertex Shader
 // Renders opaque terrain geometry
 
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

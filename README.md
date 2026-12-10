@@ -9,7 +9,7 @@ A balanced medieval-inspired Minecraft shader pack that enhances the game's visu
 Eldoria Shaders brings a warm, medieval atmosphere to Minecraft through carefully crafted lighting, atmospheric effects, and post-processing. The pack focuses on enhancing the vanilla experience rather than replacing it - no photorealism, no excessive saturation, no gameplay-obscuring effects.
 
 **Author:** Alpoyy  
-**Version:** 1.0.0  
+**Version:** 1.0.1  
 **Minecraft:** 1.21.11 / 26.3  
 **Loaders:** Iris Shaders, MobileGlues  
 **License:** MIT

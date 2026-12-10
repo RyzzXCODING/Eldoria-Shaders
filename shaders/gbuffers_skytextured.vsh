@@ -1,6 +1,4 @@
-// Eldoria Shaders - GBuffer Sky Textured Vertex Shader
-// Renders sun, moon
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"

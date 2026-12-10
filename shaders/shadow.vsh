@@ -1,6 +1,4 @@
-// Eldoria Shaders - Shadow Vertex Shader
-// Renders scene from light perspective for shadow mapping
-
+#version 330 compatibility
 #include "lib/compatibility.glsl"
 #include "lib/settings.glsl"
 #include "lib/uniforms.glsl"
