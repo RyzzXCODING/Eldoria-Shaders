@@ -5,6 +5,34 @@ All notable changes to Eldoria Shaders will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-10
+
+### Added
+- **ULTRA Quality Preset** (NEW)
+  - Shadow resolution 8192, 4 cascades, 32 PCF samples, 128 block distance
+  - 32 fog samples, water wave quality 4, 4 post-process passes
+  - Enhanced lighting (sun intensity 1.15, full color grading)
+  - Maximum water reflections with SSR
+  - Full volumetric fog and atmospheric effects
+  - High-intensity bloom (0.5) and post-processing
+- **CUSTOM Quality Preset** (NEW)
+  - Full manual control over every shader option
+  - All settings exposed as user-configurable uniforms
+  - Select CUSTOM to unlock complete manual tuning
+- New profile files: `profiles/ultra.properties`, `profiles/custom.properties`
+- Runtime quality helpers: `isUltraQuality()`, `isCustomQuality()`, `isPresetQuality()`
+- Updated quality preset enum: LOW, BALANCED, HIGH, ULTRA, CUSTOM
+
+### Changed
+- Shadow quality system expanded from 3 to 5 tiers
+- Quality helper functions now support ULTRA (3) and CUSTOM (4) presets
+- Compile-time defaults for ULTRA/CUSTOM use maximum settings (8192 shadow map, 32 PCF samples)
+- MobileGlues cascade cap still applies (max 2 cascades)
+- Helper macros: `QUALITY_ULTRA`, `QUALITY_CUSTOM`, `IS_HIGH_QUALITY`, `IS_CUSTOM_QUALITY`
+
+### Fixed
+- Profile enum values now match shaders.properties (LOW, BALANCED, HIGH, ULTRA, CUSTOM)
+
 ## [1.0.1] - 2026-12-10
 
 ### Fixed

@@ -7,8 +7,9 @@
 // ============================================================================
 // QUALITY PRESET DEFINITIONS
 // ============================================================================
-// LOW = 0, BALANCED = 1, HIGH = 2
+// LOW = 0, BALANCED = 1, HIGH = 2, ULTRA = 3, CUSTOM = 4
 // Controlled at runtime via qualityPreset uniform (set by profile files)
+// CUSTOM (4) = full manual control, all settings from user uniforms
 
 #ifndef QUALITY_PRESET
 #define QUALITY_PRESET 1  // Default to BALANCED if not overridden
@@ -48,7 +49,7 @@
 #define FOG_SAMPLES 8
 #define WATER_WAVE_QUALITY 2
 #define POST_PROCESS_PASSES 2
-#else // HIGH
+#elif QUALITY_PRESET == 2 // HIGH
 #define SHADOW_MAP_SIZE 4096
 #define SHADOW_CASCADES 4
 #define SHADOW_PCF_SAMPLES 16
@@ -63,6 +64,21 @@
 #define FOG_SAMPLES 16
 #define WATER_WAVE_QUALITY 3
 #define POST_PROCESS_PASSES 3
+#else // ULTRA (3) or CUSTOM (4) - highest compile-time defaults
+#define SHADOW_MAP_SIZE 8192
+#define SHADOW_CASCADES 4
+#define SHADOW_PCF_SAMPLES 32
+#define SHADOW_DISTANCE 128.0
+#define ENABLE_SOFT_SHADOWS 1
+#define ENABLE_WATER_REFLECTIONS 1
+#define ENABLE_SSR 1
+#define ENABLE_VOLUMETRIC_FOG 1
+#define ENABLE_FOLIAGE_ANIMATION 1
+#define ENABLE_BLOOM 1
+#define ENABLE_COLOR_GRADING 1
+#define FOG_SAMPLES 32
+#define WATER_WAVE_QUALITY 4
+#define POST_PROCESS_PASSES 4
 #endif
 
 // ============================================================================
@@ -82,7 +98,7 @@
 // RUNTIME QUALITY HELPERS
 // ============================================================================
 // These functions allow runtime quality scaling based on qualityPreset uniform
-// (0=LOW, 1=BALANCED, 2=HIGH)
+// (0=LOW, 1=BALANCED, 2=HIGH, 3=ULTRA, 4=CUSTOM)
 
 int getQualityPreset() {
     return int(qualityPreset + 0.5); // qualityPreset is a float uniform
@@ -100,9 +116,25 @@ bool isHighQuality() {
     return getQualityPreset() == 2;
 }
 
+bool isUltraQuality() {
+    return getQualityPreset() == 3;
+}
+
+bool isCustomQuality() {
+    return getQualityPreset() == 4;
+}
+
+bool isPresetQuality() {
+    int q = getQualityPreset();
+    return q >= 0 && q <= 3; // LOW, BALANCED, HIGH, ULTRA
+}
+
 float getShadowMapSize() {
     int q = getQualityPreset();
-    return q == 0 ? 1024.0 : (q == 1 ? 2048.0 : 4096.0);
+    if (q == 0) return 1024.0;
+    if (q == 1) return 2048.0;
+    if (q == 2) return 4096.0;
+    return 8192.0; // ULTRA and CUSTOM
 }
 
 int getShadowCascades() {
@@ -110,18 +142,26 @@ int getShadowCascades() {
     #ifdef MOBILE_GLUES
     return q >= 2 ? 2 : q; // Cap at 2 for MobileGlues
     #else
-    return q == 0 ? 1 : (q == 1 ? 2 : 4);
+    if (q == 0) return 1;
+    if (q == 1) return 2;
+    return 4; // HIGH, ULTRA, CUSTOM
     #endif
 }
 
 int getShadowPCFSamples() {
     int q = getQualityPreset();
-    return q == 0 ? 4 : (q == 1 ? 8 : 16);
+    if (q == 0) return 4;
+    if (q == 1) return 8;
+    if (q == 2) return 16;
+    return 32; // ULTRA and CUSTOM
 }
 
 float getShadowDistance() {
     int q = getQualityPreset();
-    return q == 0 ? 32.0 : (q == 1 ? 48.0 : 80.0);
+    if (q == 0) return 32.0;
+    if (q == 1) return 48.0;
+    if (q == 2) return 80.0;
+    return 128.0; // ULTRA and CUSTOM
 }
 
 bool getEnableSoftShadows() {
@@ -162,12 +202,18 @@ bool getEnableColorGrading() {
 
 int getFogSamples() {
     int q = getQualityPreset();
-    return q == 0 ? 4 : (q == 1 ? 8 : 16);
+    if (q == 0) return 4;
+    if (q == 1) return 8;
+    if (q == 2) return 16;
+    return 32; // ULTRA and CUSTOM
 }
 
 int getWaterWaveQuality() {
     int q = getQualityPreset();
-    return q == 0 ? 1 : (q == 1 ? 2 : 3);
+    if (q == 0) return 1;
+    if (q == 1) return 2;
+    if (q == 2) return 3;
+    return 4; // ULTRA and CUSTOM
 }
 
 // ============================================================================
@@ -240,9 +286,13 @@ const int RENDER_STAGE_TRANSLUCENT = 10;
 #define QUALITY_LOW (QUALITY_PRESET == 0)
 #define QUALITY_BALANCED (QUALITY_PRESET == 1)
 #define QUALITY_HIGH (QUALITY_PRESET == 2)
+#define QUALITY_ULTRA (QUALITY_PRESET == 3)
+#define QUALITY_CUSTOM (QUALITY_PRESET == 4)
 
 #define IS_LOW_QUALITY QUALITY_LOW
-#define IS_HIGH_QUALITY QUALITY_HIGH
+#define IS_HIGH_QUALITY (QUALITY_HIGH || QUALITY_ULTRA)
+#define IS_PRESET_QUALITY (QUALITY_PRESET <= 3)
+#define IS_CUSTOM_QUALITY QUALITY_CUSTOM
 
 // Viewport uniforms for film grain
 uniform vec2 viewSize;
