@@ -1,7 +1,7 @@
 # Eldoria Shaders - Compatibility Report
 
-**Version:** 1.0.0  
-**Date:** 2026-12-09  
+**Version:** 1.0.1  
+**Date:** 2026-12-10  
 **Author:** Alpoyy
 
 ---
@@ -141,6 +141,24 @@
 
 ---
 
+## Fixes Applied in v1.0.1
+
+### Critical Fixes
+1. **GLSL #version directive** - Moved from `compatibility.glsl` to each shader file preamble
+2. **Missing common modules** - Added all 7 common/*.glsl files to build script
+3. **Iris feature requirements** - Removed `CUSTOM_IMAGES COMPUTE_SHADERS SSBO` (not used)
+4. **Water entity detection** - Fixed to use `renderStage == RENDER_STAGE_WATER`
+5. **Film grain uniforms** - Added `viewWidth`/`viewHeight` via `viewSize` uniform
+6. **ZIP structure** - `shaders/` and `common/` now at root of archive
+
+### Compatibility Improvements
+- Compatibility layer refactored for proper platform detection (`GL_ES` detection)
+- Runtime quality preset detection via `qualityPreset` uniform
+- MobileGlues: cascade limit (2), SSR/volumetric fog disabled automatically
+- Profile files updated with correct enum values (LOW, BALANCED, HIGH)
+
+---
+
 ## Test Limitations
 
 **Static validation only** for the following (no physical hardware available):
@@ -158,4 +176,4 @@ All other configurations are inferred from specification compliance and Iris/Mob
 
 ---
 
-*Report generated for Eldoria Shaders v1.0.0*
+*Report generated for Eldoria Shaders v1.0.1*
